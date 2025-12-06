@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Live Location Tracking</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <style>
+    #map { height: 500px; width: 100%; }
+  </style>
+</head>
+<body>
+
+<h2>My Live Location Tracker</h2>
+<div id="map"></div>
+
+<script>
+  let map;
+  let marker;
+  let path = [];
+
+ 
+  navigator.geolocation.watchPosition(
+    (pos) => {
+      const lat = pos.coords.latitude;
+      const lng = pos.coords.longitude;
+
+      
+      if (!map) {
+        map = L.map('map').setView([lat, lng], 16);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19
+        }).addTo(map);
+
+        marker = L.marker([lat, lng]).addTo(map);
+      }
+
+     
+      marker.setLatLng([lat, lng]);
+
+      path.push([lat, lng]);
+
+     
+      L.polyline(path, { color: 'red' }).addTo(map);
+
+   
+      map.panTo([lat, lng]);
+    },
+
+    (err) => {
+      console.error(err);
+      alert("Location permission denied or unavailable.");
+    },
+
+    { enableHighAccuracy: true } 
+  );
+</script>
+
+</body>
+</html>
